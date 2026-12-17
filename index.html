@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HDryx | Fear The Unknown</title>
+<meta name="description" content="HDryx - Indonesian Digital Identity">
+<meta name="theme-color" content="#050000">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    width: 100%;
+    background: #020202;
+    color: white;
+    font-family: 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    background: radial-gradient(
+        ellipse at center,
+        #190000 0%,
+        #050000 50%,
+        #000 100%
+    );
+}
+
+/* =================================
+   INDONESIAN FLAG BACKGROUND
+================================= */
+
+.flag-background {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(75vw, 550px);
+    height: 300px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .25;
+    filter: drop-shadow(0 0 20px rgba(255,0,0,.4));
+}
+
+.flag-pole {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 260px;
+    background: linear-gradient(to right, #555, #ddd, #444);
+    border-radius: 5px;
+}
+
+.flag-cloth {
+    position: absolute;
+    top: 10px;
+    left: 5px;
+    width: calc(100% - 5px);
+    height: 190px;
+    transform-origin: left center;
+    animation: flagWave 2.5s ease-in-out infinite;
+    overflow: hidden;
+    filter: drop-shadow(0 0 12px rgba(255,0,0,.3));
+}
+
+.flag-red,
+.flag-white {
+    width: 100%;
+    height: 50%;
+}
+
+.flag-red {
+    background: #ff0000;
+}
+
+.flag-white {
+    background: #ffffff;
+}
+
+@keyframes flagWave {
+    0%, 100% {
+        transform: perspective(500px)
+                   rotateY(0deg) skewY(0deg);
+    }
+    25% {
+        transform: perspective(500px)
+                   rotateY(-12deg) skewY(2deg);
+    }
+    50% {
+        transform: perspective(500px)
+                   rotateY(5deg) skewY(-2deg);
+    }
+    75% {
+        transform: perspective(500px)
+                   rotateY(-8deg) skewY(1deg);
+    }
+}
+
+.flag-label {
+    position: absolute;
+    top: 215px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(20px, 5vw, 36px);
+    font-weight: 900;
+    letter-spacing: 9px;
+    text-shadow:
+        0 0 8px red,
+        0 0 20px white;
+    animation: labelGlow 3s infinite alternate;
+}
+
+@keyframes labelGlow {
+    from {
+        opacity: .5;
+        text-shadow: 0 0 8px red;
+    }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 15px red, 0 0 25px white;
+    }
+}
+
+/* =================================
+   MATRIX RAIN
+================================= */
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: .65;
+    pointer-events: none;
+}
+
+/* SCANLINES */
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        rgba(255,0,0,.035) 1px,
+        transparent 2px,
+        transparent 5px
+    );
+}
+
+/* LIGHTNING */
+
+.flash {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: rgba(255,0,0,.12);
+    opacity: 0;
+    animation: lightning 8s infinite;
+}
+
+@keyframes lightning {
+    0%, 92%, 95%, 100% { opacity: 0; }
+    93% { opacity: .8; }
+    94% { opacity: .1; }
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+.content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 760px;
+    padding: 55px 20px 40px;
+    text-align: center;
+}
+
+.status {
+    color: #ff1616;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 28px;
+    text-shadow: 0 0 15px red;
+}
+
+.status::before {
+    content: "● ";
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .15; }
+}
+
+/* TITLE */
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(42px, 10vw, 75px);
+    font-weight: 900;
+    color: #ff1010;
+    letter-spacing: 6px;
+    text-shadow:
+        0 0 5px red,
+        0 0 15px red,
+        0 0 35px #8b0000;
+    animation: glitch 2.5s infinite;
+}
+
+@keyframes glitch {
+    0%, 90%, 100% { transform: translate(0); }
+    92% { transform: translate(-3px, 2px); }
+    94% { transform: translate(3px, -2px); }
+    96% { transform: translate(-2px, 1px); }
+}
+
+.subtitle {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #aaa;
+    margin-top: 15px;
+}
+
+.divider {
+    width: 150px;
+    height: 2px;
+    background: red;
+    box-shadow: 0 0 20px red;
+    margin: 30px auto;
+}
+
+/* WARNING */
+
+.warning {
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 18px 10px;
+    border: 1px solid #850000;
+    background: rgba(30,0,0,.85);
+    color: #ff2929;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    box-shadow: 0 0 20px rgba(255,0,0,.2);
+}
+
+/* MESSAGE */
+
+.message {
+    max-width: 600px;
+    margin: 20px auto;
+    color: #bbb;
+    font-size: 15px;
+    line-height: 1.9;
+    text-shadow: 0 0 5px black;
+}
+
+.highlight {
+    color: #ff2424;
+    font-weight: bold;
+    text-shadow: 0 0 10px red;
+}
+
+/* MARQUEE */
+
+.marquee {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    margin: 30px 0;
+    padding: 14px 0;
+    border-top: 1px solid #420000;
+    border-bottom: 1px solid #420000;
+    background: rgba(0,0,0,.5);
+}
+
+.marquee span {
+    display: inline-block;
+    color: red;
+    font-size: 13px;
+    letter-spacing: 3px;
+    animation: scroll 18s linear infinite;
+}
+
+@keyframes scroll {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+}
+
+/* IDENTITY */
+
+.identity {
+    color: #aaa;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+.name {
+    color: red;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    margin-top: 12px;
+    text-shadow: 0 0 15px red;
+}
+
+/* MUSIC */
+
+.buttons {
+    margin: 30px 0;
+}
+
+.btn {
+    padding: 15px 35px;
+    border: 2px solid red;
+    background: rgba(255,0,0,.08);
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,0,0,.3);
+    transition: .3s;
+}
+
+.btn:hover {
+    background: red;
+    color: black;
+    box-shadow: 0 0 30px red;
+}
+
+/* QUOTE */
+
+.quote {
+    max-width: 550px;
+    margin: 35px auto;
+    color: #ff2929;
+    font-size: 14px;
+    line-height: 1.9;
+    text-shadow: 0 0 10px rgba(255,0,0,.5);
+}
+
+/* CLOCK */
+
+#clock {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 6vw, 34px);
+    margin-top: 30px;
+    text-shadow: 0 0 15px red;
+}
+
+#date {
+    color: #aaa;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 45px;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+    .content {
+        padding: 45px 18px;
+    }
+
+    .message {
+        font-size: 13px;
+    }
+
+    .warning {
+        font-size: 10px;
+    }
+
+    .quote {
+        font-size: 12px;
+    }
+
+    .flag-background {
+        width: 85vw;
+        height: 250px;
+    }
+
+    .flag-cloth {
+        height: 145px;
+    }
+
+    .flag-pole {
+        height: 210px;
+    }
+
+    .flag-label {
+        top: 170px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INDONESIAN FLAG -->
+
+<div class="flag-background">
+    <div class="flag-pole"></div>
+
+    <div class="flag-cloth">
+        <div class="flag-red"></div>
+        <div class="flag-white"></div>
+    </div>
+
+    <div class="flag-label">INDONESIA</div>
+</div>
+
+<!-- MATRIX -->
+
+<canvas id="matrix"></canvas>
+
+<div class="scanlines"></div>
+<div class="flash"></div>
+
+<!-- MUSIC -->
+
+<audio id="music"
+src="https://j.top4top.io/m_3708liol30.mp4"
+loop></audio>
+
+<!-- MAIN -->
+
+<main class="content">
+
+    <div class="status">
+        SYSTEM OVERRIDE
+    </div>
+
+    <h1>HDryx</h1>
+
+    <div class="subtitle">
+        FEAR THE UNKNOWN
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="warning">
+        ⚠ NO MERCY. NO WEAKNESS. ⚠
+    </div>
+
+    <p class="message">
+        Silence is not weakness. Darkness is not emptiness.
+        Every shadow hides a secret, and every secret has a price.
+
+        <span class="highlight">
+        The strongest minds see what others fail to notice.
+        </span>
+
+        Remember the name. HDryx.
+    </p>
+
+    <div class="marquee">
+        <span>
+        ⚠ HDryx — INDONESIA — THE UNKNOWN HAS A NAME —
+        NO WEAKNESS GOES UNNOTICED — REMEMBER THE NAME —
+        </span>
+    </div>
+
+    <div class="identity">
+        DIGITAL IDENTITY
+    </div>
+
+    <div class="name">
+        HDryx
+    </div>
+
+    <div class="buttons">
+        <button class="btn" onclick="toggleMusic()" id="musicBtn">
+            ▶ PLAY MUSIC
+        </button>
+    </div>
+
+    <div class="quote">
+        "We don't chase attention. We leave an impression.
+        Legends are remembered, not announced."
+    </div>
+
+    <div id="clock">00:00:00</div>
+    <div id="date"></div>
+
+    <div class="footer">
+        © 2026 | HDryx | ALL RIGHTS RESERVED
+        <br>
+        THE UNKNOWN HAS A NAME.
+        <br>
+        MADE WITH PRIDE IN INDONESIA
+    </div>
+
+</main>
+
+<script>
+
+/* =================================
+   LIVE CLOCK
+================================= */
+
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("en-US", {
+            hour12: true
+        });
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("en-US", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+/* =================================
+   MUSIC PLAYER
+================================= */
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+async function toggleMusic() {
+    if (music.paused) {
+        try {
+            await music.play();
+            musicBtn.textContent = "Ⅱ PAUSE MUSIC";
+        } catch (error) {
+            musicBtn.textContent = "▶ TRY AGAIN";
+        }
+    } else {
+        music.pause();
+        musicBtn.textContent = "▶ PLAY MUSIC";
+    }
+}
+
+
+/* =================================
+   MATRIX RAIN
+================================= */
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+const fontSize = 16;
+let drops = [];
+
+const chars =
+"01HDryxSECURITYINDONESIAINDONESIA010101";
+
+function initMatrix() {
+    const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2
+    );
+
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const columns = Math.ceil(
+        window.innerWidth / fontSize
+    );
+
+    drops = Array.from(
+        { length: columns },
+        () => Math.random() * -50
+    );
+}
+
+function drawMatrix() {
+    ctx.fillStyle = "rgba(0,0,0,0.08)";
+
+    ctx.fillRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+
+        const char = chars[
+            Math.floor(Math.random() * chars.length)
+        ];
+
+        const isIndonesia =
+            Math.random() > 0.94;
+
+        if (isIndonesia) {
+            ctx.fillStyle = "#ff3333";
+            ctx.shadowColor = "#ff0000";
+        } else {
+            ctx.fillStyle =
+                Math.random() > 0.97
+                ? "#ffffff"
+                : "#087b16";
+
+            ctx.shadowColor = "#00ff22";
+        }
+
+        ctx.shadowBlur = 8;
+
+        ctx.fillText(
+            char,
+            i * fontSize,
+            drops[i] * fontSize
+        );
+
+        if (
+            drops[i] * fontSize > window.innerHeight &&
+            Math.random() > 0.975
+        ) {
+            drops[i] = 0;
+        }
+
+        drops[i] += 0.7 + Math.random() * 0.6;
+    }
+
+    ctx.shadowBlur = 0;
+}
+
+initMatrix();
+
+setInterval(drawMatrix, 40);
+
+window.addEventListener("resize", initMatrix);
+
+</script>
+
+</body>
+  </html>
+  
